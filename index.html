@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Industrial TAG Generator - Gerador profissional de TAGs de instrumentação (ISA-5.1) e equipamentos industriais. Projeto educacional de Engenharia de Controle e Automação." />
+<meta name="author" content="Rodrigo Cominato" />
+<meta name="keywords" content="TAG, ISA-5.1, instrumentação, automação, engenharia, industrial, PLC, HMI, transmissor" />
+<meta property="og:title" content="Industrial TAG Generator" />
+<meta property="og:description" content="Gerador profissional de TAGs industriais e de instrumentação ISA-5.1." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<title>Industrial TAG Generator | Rodrigo Cominato</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231B1B1B'/><text x='50%25' y='58%25' font-family='Arial' font-size='28' font-weight='bold' fill='%23D97706' text-anchor='middle'>TG</text></svg>" />
+<style>
+/* ================================================================
+   Industrial TAG Generator - Rodrigo Cominato
+   Single-file professional application
+   Palette: #1B1B1B #4E342E #A65D3B #D97706 #F5E6D3
+================================================================ */
+:root{
+  --black:#1B1B1B;
+  --brown:#4E342E;
+  --terracotta:#A65D3B;
+  --orange:#D97706;
+  --beige:#F5E6D3;
+  --bg:#141414;
+  --panel:#1f1f1f;
+  --panel-2:#262322;
+  --border:#3a2f2a;
+  --text:#F5E6D3;
+  --muted:#c9b79c;
+  --danger:#e05a3a;
+  --success:#4caf7a;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35);
+  --shadow-sm:0 4px 12px rgba(0,0,0,.35);
+  --transition: all .25s ease;
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(217,119,6,.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(166,93,59,.09), transparent 60%),
+    linear-gradient(180deg, #141414 0%, #191614 100%);
+  min-height:100vh;
+}
+a{color:var(--orange);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+h1,h2,h3,h4{font-family:var(--font);color:var(--beige);letter-spacing:.2px}
+::selection{background:var(--orange);color:#000}
+input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:6px}
+
+/* Header */
+header.appbar{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg, rgba(27,27,27,.95), rgba(27,27,27,.85));
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(10px);
+}
+.appbar-inner{
+  max-width:1240px;margin:0 auto;padding:14px 22px;
+  display:flex;align-items:center;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand-logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--terracotta),var(--orange));display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
+.brand-title{font-weight:700;font-size:1.05rem;line-height:1.1;color:var(--beige)}
+.brand-sub{font-size:.72rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.spacer{flex:1}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang-select{
+  background:var(--panel);color:var(--text);border:1px solid var(--border);
+  padding:8px 10px;border-radius:8px;font-size:.85rem;cursor:pointer;transition:var(--transition);
+}
+.lang-select:hover{border-color:var(--orange)}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--beige);transition:var(--transition);
+}
+.icon-btn:hover{background:var(--brown);border-color:var(--orange);color:#fff;transform:translateY(-1px)}
+.avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--orange);background:var(--brown);display:flex;align-items:center;justify-content:center;color:var(--beige);font-weight:700}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Nav tabs */
+.tabs{
+  max-width:1240px;margin:20px auto 0;padding:0 22px;
+  display:flex;gap:6px;flex-wrap:wrap;
+}
+.tab{
+  background:transparent;color:var(--muted);border:1px solid transparent;
+  padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;
+  transition:var(--transition);font-size:.9rem;
+}
+.tab:hover{color:var(--beige);background:rgba(255,255,255,.03)}
+.tab.active{color:var(--beige);background:var(--panel);border-color:var(--border);border-bottom-color:var(--panel)}
+
+/* Layout */
+main{max-width:1240px;margin:0 auto;padding:0 22px 60px}
+.section{display:none;animation:fade .35s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Cards */
+.card{
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;margin-bottom:20px;
+}
+.card h2{margin:0 0 4px;font-size:1.35rem}
+.card h3{margin:0 0 12px;font-size:1.05rem;color:var(--orange)}
+.muted{color:var(--muted);font-size:.9rem}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-top:24px}
+.hero h1{font-size:2.2rem;margin:0 0 10px;line-height:1.1}
+.hero h1 .accent{background:linear-gradient(135deg,var(--terracotta),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.05rem;color:var(--muted);margin:0 0 18px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  background:linear-gradient(135deg,var(--terracotta),var(--orange));color:#fff;border:none;
+  padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);
+  transition:var(--transition);font-size:.92rem;display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(217,119,6,.35)}
+.btn.ghost{background:transparent;color:var(--beige);border:1px solid var(--border)}
+.btn.ghost:hover{background:var(--panel);border-color:var(--orange)}
+.btn.small{padding:7px 12px;font-size:.8rem}
+.btn.danger{background:linear-gradient(135deg,#7a2a1e,#c73a1c)}
+.hero-illustration{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.stat{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;
+  display:flex;flex-direction:column;gap:4px;transition:var(--transition);
+}
+.stat:hover{border-color:var(--orange);transform:translateY(-2px)}
+.stat .val{font-size:1.7rem;font-weight:800;color:var(--orange)}
+.stat .lbl{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* Disclaimer */
+.disclaimer{
+  background:linear-gradient(135deg, rgba(217,119,6,.10), rgba(78,52,46,.10));
+  border-left:4px solid var(--orange);border-radius:12px;padding:16px 18px;margin:22px 0;
+  color:var(--beige);
+}
+.disclaimer strong{color:var(--orange)}
+
+/* Forms */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+label{display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600}
+input[type=text],input[type=number],select,textarea{
+  width:100%;background:#181514;color:var(--text);border:1px solid var(--border);
+  border-radius:10px;padding:10px 12px;font-size:.95rem;transition:var(--transition);
+}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);background:#1c1917}
+.mode-toggle{display:flex;background:var(--panel-2);border:1px solid var(--border);padding:5px;border-radius:12px;gap:5px;margin-bottom:18px;width:fit-content}
+.mode-toggle button{
+  background:transparent;color:var(--muted);border:none;padding:9px 18px;border-radius:8px;
+  cursor:pointer;font-weight:600;transition:var(--transition);
+}
+.mode-toggle button.active{background:linear-gradient(135deg,var(--terracotta),var(--orange));color:#fff;box-shadow:var(--shadow-sm)}
+
+/* Search */
+.search-wrap{position:relative}
+.search-wrap input{padding-left:38px}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+/* TAG output */
+.tag-output{
+  background:#0f0e0d;border:1px dashed var(--orange);border-radius:12px;padding:18px;
+  text-align:center;margin-top:14px;
+}
+.tag-output .tag{
+  font-family:var(--mono);font-size:2rem;font-weight:800;color:var(--orange);
+  letter-spacing:2px;user-select:all;
+}
+.info-card{margin-top:14px}
+.info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--border);gap:12px;font-size:.9rem}
+.info-row:last-child{border:none}
+.info-row .k{color:var(--muted);text-transform:uppercase;font-size:.72rem;letter-spacing:1px}
+.info-row .v{color:var(--beige);text-align:right}
+
+/* Library */
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.lib-item{
+  background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:14px;
+  cursor:pointer;transition:var(--transition);display:flex;flex-direction:column;gap:4px;
+}
+.lib-item:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.lib-item .abbr{font-family:var(--mono);color:var(--orange);font-weight:800;font-size:1.1rem}
+.lib-item .name{color:var(--beige);font-size:.9rem;font-weight:600}
+.lib-item .cat{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:1px}
+.lib-item.fav::after{content:"★";position:absolute}
+.lib-item{position:relative}
+.lib-item .star{position:absolute;top:8px;right:10px;color:var(--muted);font-size:1rem;transition:var(--transition)}
+.lib-item .star.on{color:var(--orange)}
+
+/* List of generated tags */
+.tag-list{
+  max-height:340px;overflow:auto;background:#111;border:1px solid var(--border);border-radius:10px;padding:10px;font-family:var(--mono);font-size:.9rem;
+}
+.tag-list .row{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px dashed #2a2523}
+.tag-list .row:last-child{border:none}
+.tag-list .row .t{color:var(--orange);font-weight:700}
+.tag-list .row .d{color:var(--muted);font-size:.78rem}
+
+/* Modal */
+.modal-back{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;
+  z-index:100;backdrop-filter:blur(4px);padding:20px;
+}
+.modal-back.on{display:flex;animation:fade .2s ease}
+.modal{
+  background:var(--panel);border:1px solid var(--border);border-radius:16px;
+  max-width:600px;width:100%;max-height:88vh;overflow:auto;box-shadow:var(--shadow);
+}
+.modal-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{margin:0;color:var(--orange)}
+.modal-body{padding:20px 22px}
+.close-x{background:transparent;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer}
+.close-x:hover{color:var(--orange)}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:22px;right:22px;background:var(--panel);border:1px solid var(--orange);
+  color:var(--beige);padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);
+  transform:translateY(100px);opacity:0;transition:all .3s ease;z-index:200;
+}
+.toast.on{transform:translateY(0);opacity:1}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--border);margin-top:40px;padding:26px 22px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,.3));
+  text-align:center;color:var(--muted);font-size:.88rem;
+}
+footer strong{color:var(--beige)}
+
+/* Chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--panel-2);border:1px solid var(--border);padding:5px 10px;border-radius:20px;font-size:.75rem;color:var(--muted)}
+.chip.on{background:var(--orange);color:#000;border-color:var(--orange);font-weight:700}
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .brand-sub{display:none}
+}
+@media (max-width: 560px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .hero h1{font-size:1.6rem}
+  .tag-output .tag{font-size:1.4rem}
+  .appbar-inner{padding:12px 14px;gap:10px}
+  main{padding:0 14px 40px}
+  .tabs{padding:0 14px}
+}
+
+/* Print */
+@media print{
+  header.appbar,.tabs,.hero-illustration,.top-actions,.mode-toggle,footer,.btn,.icon-btn{display:none !important}
+  body{background:#fff;color:#000}
+  .card{border:1px solid #ccc;box-shadow:none;background:#fff;color:#000}
+  .tag-output .tag{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar" role="banner">
+  <div class="appbar-inner">
+    <div class="brand" onclick="app.showSection('home')" role="button" tabindex="0" aria-label="Home">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h11l5 5v5H4z"/>
+          <circle cx="9" cy="17" r="2"/>
+          <circle cx="17" cy="17" r="2"/>
+          <path d="M12 7V4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Industrial TAG Generator</div>
+        <div class="brand-sub" data-i18n="brand.sub">Engenharia • ISA-5.1</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="top-actions">
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="pt">🇧🇷 PT</option>
+        <option value="en">🇺🇸 EN</option>
+      </select>
+      <a class="icon-btn" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.7 5.5.7 11.8c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.6v-2c-3.1.7-3.8-1.5-3.8-1.5-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.6 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1.1.9-.2 1.8-.4 2.8-.4s1.9.1 2.8.4c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.4-2.6 5.3-5.1 5.6.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.5-1.5 7.7-5.7 7.7-10.7C23.3 5.5 18.3.5 12 .5z"/></svg>
+      </a>
+      <div class="avatar" title="Rodrigo Cominato">
+        <img src="foto_rodrigo.png" alt="Rodrigo Cominato" onerror="this.style.display='none';this.parentNode.innerHTML='RC'"/>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="home" role="tab" data-i18n="nav.home">Início</button>
+  <button class="tab" data-tab="generator" role="tab" data-i18n="nav.generator">Gerador</button>
+  <button class="tab" data-tab="batch" role="tab" data-i18n="nav.batch">Sequencial</button>
+  <button class="tab" data-tab="library" role="tab" data-i18n="nav.library">Biblioteca</button>
+  <button class="tab" data-tab="history" role="tab" data-i18n="nav.history">Histórico</button>
+  <button class="tab" data-tab="about" role="tab" data-i18n="nav.about">Sobre</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="section active" role="tabpanel">
+  <div class="hero">
+    <div>
+      <h1><span data-i18n="home.title1">Gere TAGs Industriais</span> <span class="accent" data-i18n="home.title2">com padrão profissional</span></h1>
+      <p class="lead" data-i18n="home.lead">Gere identificações de instrumentos e equipamentos industriais seguindo padrões reconhecidos como ISA-5.1.</p>
+      <div class="hero-cta">
+        <button class="btn" onclick="app.showSection('generator')"><span data-i18n="home.cta.start">Começar Agora</span> →</button>
+        <button class="btn ghost" onclick="app.showSection('library')" data-i18n="home.cta.lib">Ver Biblioteca</button>
+        <button class="btn ghost" onclick="app.randomProject()" data-i18n="home.cta.random">🎲 Projeto Aleatório</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="val" id="statToday">0</div><div class="lbl" data-i18n="stats.today">Gerados hoje</div></div>
+        <div class="stat"><div class="val" id="statFav">0</div><div class="lbl" data-i18n="stats.fav">Favoritos</div></div>
+        <div class="stat"><div class="val" id="statHist">0</div><div class="lbl" data-i18n="stats.hist">Histórico</div></div>
+        <div class="stat"><div class="val" id="statCat">—</div><div class="lbl" data-i18n="stats.cat">Categoria + usada</div></div>
+      </div>
+    </div>
+    <div class="hero-illustration" aria-hidden="true">
+      <svg viewBox="0 0 400 300" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pipe" x1="0" x2="1"><stop offset="0" stop-color="#A65D3B"/><stop offset="1" stop-color="#D97706"/></linearGradient>
+          <linearGradient id="tank" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4E342E"/><stop offset="1" stop-color="#1B1B1B"/></linearGradient>
+        </defs>
+        <rect x="0" y="240" width="400" height="60" fill="#0f0e0d"/>
+        <!-- Tank -->
+        <rect x="40" y="80" width="110" height="150" rx="12" fill="url(#tank)" stroke="#A65D3B" stroke-width="2"/>
+        <rect x="55" y="150" width="80" height="70" fill="#D97706" opacity=".3"/>
+        <text x="95" y="200" fill="#F5E6D3" font-size="14" text-anchor="middle" font-family="monospace">TK-101</text>
+        <!-- Pipes -->
+        <rect x="150" y="130" width="130" height="14" fill="url(#pipe)"/>
+        <rect x="280" y="90" width="14" height="120" fill="url(#pipe)"/>
+        <!-- Valve -->
+        <circle cx="220" cy="137" r="18" fill="#4E342E" stroke="#D97706" stroke-width="2"/>
+        <path d="M212 137 L228 137 M220 129 L220 145" stroke="#F5E6D3" stroke-width="2"/>
+        <text x="220" y="175" fill="#F5E6D3" font-size="11" text-anchor="middle" font-family="monospace">FV-201</text>
+        <!-- Transmitter -->
+        <circle cx="287" cy="70" r="26" fill="#1B1B1B" stroke="#D97706" stroke-width="2.5"/>
+        <text x="287" y="68" fill="#D97706" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">PT</text>
+        <text x="287" y="82" fill="#F5E6D3" font-size="10" text-anchor="middle" font-family="monospace">301</text>
+        <line x1="287" y1="96" x2="287" y2="130" stroke="#A65D3B" stroke-width="2" stroke-dasharray="3,3"/>
+        <!-- Motor -->
+        <rect x="310" y="180" width="60" height="50" rx="6" fill="#4E342E" stroke="#D97706" stroke-width="2"/>
+        <circle cx="340" cy="205" r="14" fill="#1B1B1B" stroke="#F5E6D3" stroke-width="1.5"/>
+        <text x="340" y="209" fill="#D97706" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">M</text>
+        <text x="340" y="248" fill="#F5E6D3" font-size="11" text-anchor="middle" font-family="monospace">MTR-401</text>
+        <!-- PLC -->
+        <rect x="30" y="30" width="120" height="40" rx="6" fill="#1B1B1B" stroke="#D97706" stroke-width="2"/>
+        <circle cx="45" cy="50" r="4" fill="#4caf7a"/>
+        <circle cx="58" cy="50" r="4" fill="#D97706"/>
+        <circle cx="71" cy="50" r="4" fill="#F5E6D3"/>
+        <text x="120" y="55" fill="#F5E6D3" font-size="12" text-anchor="middle" font-family="monospace" font-weight="bold">PLC-01</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="disclaimer" role="note">
+    <strong data-i18n="disclaimer.title">⚠ Aviso importante:</strong>
+    <span data-i18n="disclaimer.text">Este software foi desenvolvido exclusivamente para fins educacionais e para compor o portfólio de Engenharia de Controle e Automação. Os TAGs gerados representam exemplos e não devem ser utilizados como documentação oficial de engenharia sem validação por profissionais habilitados.</span>
+  </div>
+</section>
+
+<!-- GENERATOR -->
+<section id="generator" class="section" role="tabpanel">
+  <div class="card">
+    <h2 data-i18n="gen.title">Gerador de TAG</h2>
+    <p class="muted" data-i18n="gen.sub">Configure os parâmetros e gere um TAG profissional.</p>
+
+    <div class="mode-toggle" role="tablist">
+      <button class="active" data-mode="isa" data-i18n="gen.mode.isa">Instrumentação (ISA-5.1)</button>
+      <button data-mode="eqp" data-i18n="gen.mode.eqp">Equipamentos Industriais</button>
+    </div>
+
+    <div class="search-wrap" style="margin-bottom:14px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+      <input id="search" type="text" data-i18n-ph="gen.search.ph" placeholder="Buscar por nome, abreviação... (ex: pressure, motor, pressão)"/>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <label data-i18n="gen.equip">Equipamento</label>
+        <select id="equipSelect"></select>
+      </div>
+      <div>
+        <label data-i18n="gen.area">Área</label>
+        <input id="area" type="text" placeholder="01" value="01"/>
+      </div>
+      <div>
+        <label data-i18n="gen.sector">Setor</label>
+        <input id="sector" type="text" placeholder="A" value=""/>
+      </div>
+      <div>
+        <label data-i18n="gen.num">Número Sequencial</label>
+        <input id="num" type="number" min="1" value="1"/>
+      </div>
+      <div>
+        <label data-i18n="gen.prefix">Prefixo (opcional)</label>
+        <input id="prefix" type="text" placeholder=""/>
+      </div>
+      <div>
+        <label data-i18n="gen.suffix">Sufixo (opcional)</label>
+        <input id="suffix" type="text" placeholder=""/>
+      </div>
+      <div>
+        <label data-i18n="gen.sep">Separador</label>
+        <select id="sep">
+          <option value="-">- (hífen)</option>
+          <option value="_">_ (underscore)</option>
+          <option value=".">. (ponto)</option>
+          <option value="/">/ (barra)</option>
+          <option value="">Nenhum</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="gen.pad">Padding do número</label>
+        <select id="pad">
+          <option value="0">Sem padding</option>
+          <option value="2">2 dígitos (01)</option>
+          <option value="3" selected>3 dígitos (001)</option>
+          <option value="4">4 dígitos (0001)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="btn" onclick="app.generate()"><span data-i18n="gen.btn.generate">⚙ Gerar TAG</span></button>
+      <button class="btn ghost small" onclick="app.copyTag()" data-i18n="gen.btn.copy">📋 Copiar</button>
+      <button class="btn ghost small" onclick="app.favoriteCurrent()" data-i18n="gen.btn.fav">★ Favoritar</button>
+      <button class="btn ghost small" onclick="window.print()" data-i18n="gen.btn.print">🖨 Imprimir</button>
+    </div>
+
+    <div class="tag-output">
+      <div class="tag" id="tagResult">—</div>
+      <div class="muted" style="margin-top:6px" id="tagResultSub" data-i18n="gen.output.hint">Configure e clique em Gerar TAG</div>
+    </div>
+
+    <div class="info-card card" id="infoCard" style="display:none;background:var(--panel-2)">
+      <h3 data-i18n="info.title">Informações Técnicas</h3>
+      <div id="infoBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BATCH -->
+<section id="batch" class="section" role="tabpanel">
+  <div class="card">
+    <h2 data-i18n="batch.title">Gerador Sequencial</h2>
+    <p class="muted" data-i18n="batch.sub">Gere múltiplos TAGs sequenciais e exporte para TXT ou CSV.</p>
+
+    <div class="grid-4">
+      <div>
+        <label data-i18n="batch.equip">Equipamento</label>
+        <select id="bEquip"></select>
+      </div>
+      <div>
+        <label data-i18n="batch.count">Quantidade</label>
+        <select id="bCount">
+          <option>10</option><option>20</option><option>50</option><option>100</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="batch.start">Início</label>
+        <input id="bStart" type="number" min="1" value="1"/>
+      </div>
+      <div>
+        <label data-i18n="batch.area">Área</label>
+        <input id="bArea" type="text" value="01"/>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="btn" onclick="app.generateBatch()"><span data-i18n="batch.btn.generate">🔄 Gerar Sequencial</span></button>
+      <button class="btn ghost small" onclick="app.exportBatch('txt')">📄 TXT</button>
+      <button class="btn ghost small" onclick="app.exportBatch('csv')">📊 CSV</button>
+      <button class="btn ghost small" onclick="app.copyBatch()" data-i18n="batch.btn.copy">📋 Copiar Tudo</button>
+      <button class="btn danger small" onclick="app.clearBatch()" data-i18n="batch.btn.clear">🗑 Limpar</button>
+    </div>
+
+    <div class="tag-list" id="batchList" style="margin-top:14px">
+      <div class="muted" style="text-align:center;padding:20px" data-i18n="batch.empty">Nenhum TAG gerado ainda.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section id="library" class="section" role="tabpanel">
+  <div class="card">
+    <h2 data-i18n="lib.title">Biblioteca de TAGs</h2>
+    <p class="muted" data-i18n="lib.sub">Explore mais de 110 tipos de instrumentos e equipamentos industriais. Clique para ver detalhes técnicos.</p>
+
+    <div class="chips" id="libChips"></div>
+    <div class="search-wrap" style="margin-top:14px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+      <input id="libSearch" type="text" data-i18n-ph="lib.search.ph" placeholder="Buscar na biblioteca..."/>
+    </div>
+
+    <div class="library-grid" id="libraryGrid"></div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="section" role="tabpanel">
+  <div class="card">
+    <h2 data-i18n="hist.title">Histórico &amp; Favoritos</h2>
+    <div class="grid-2" style="margin-top:12px">
+      <div>
+        <h3 data-i18n="hist.recent">Recentes</h3>
+        <div class="tag-list" id="histList"></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn ghost small" onclick="app.exportHistory('txt')">📄 TXT</button>
+          <button class="btn ghost small" onclick="app.exportHistory('csv')">📊 CSV</button>
+          <button class="btn danger small" onclick="app.clearHistory()" data-i18n="hist.clear">🗑 Limpar</button>
+        </div>
+      </div>
+      <div>
+        <h3 data-i18n="hist.fav">Favoritos ★</h3>
+        <div class="tag-list" id="favList"></div>
+        <div style="margin-top:10px">
+          <button class="btn danger small" onclick="app.clearFav()" data-i18n="hist.fav.clear">🗑 Limpar Favoritos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section" role="tabpanel">
+  <div class="card">
+    <h2 data-i18n="about.title">Sobre o Projeto</h2>
+    <p data-i18n="about.p1">Aplicação desenvolvida por <strong>Rodrigo Cominato</strong>, estudante de Engenharia de Controle e Automação. Este projeto integra um portfólio educacional e tem como objetivo demonstrar habilidades em desenvolvimento front-end, design de interfaces industriais e aplicação de padrões de engenharia como a norma <strong>ISA-5.1</strong>.</p>
+    <p data-i18n="about.p2">Todos os recursos foram construídos em um único arquivo HTML, sem frameworks nem dependências externas, com foco em portabilidade e facilidade de publicação no GitHub Pages.</p>
+    <h3 data-i18n="about.features">Recursos</h3>
+    <ul>
+      <li data-i18n="about.f1">Mais de 50 instrumentos ISA-5.1 e 60 equipamentos industriais</li>
+      <li data-i18n="about.f2">Gerador individual e sequencial de TAGs</li>
+      <li data-i18n="about.f3">Exportação TXT, CSV, cópia e impressão</li>
+      <li data-i18n="about.f4">Histórico e favoritos persistentes (localStorage)</li>
+      <li data-i18n="about.f5">Interface bilíngue Português/Inglês</li>
+      <li data-i18n="about.f6">Design industrial responsivo</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- Modal -->
+<div class="modal-back" id="modal" onclick="if(event.target===this)app.closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">—</h3>
+      <button class="close-x" onclick="app.closeModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">—</div>
+
+<footer>
+  <div><strong>Rodrigo Cominato</strong> — <span data-i18n="footer.role">Engenharia de Controle e Automação</span></div>
+  <div style="margin-top:6px" data-i18n="footer.edu">Projeto Educacional • Portfólio de Engenharia</div>
+  <div style="margin-top:6px">© <span id="year"></span> · <a href="https://github.com/" target="_blank" rel="noopener">GitHub Portfolio</a></div>
+</footer>
+
+<script>
+/* ================================================================
+   Industrial TAG Generator - Application Logic
+   Vanilla JS, single-file, class-based organization.
+================================================================ */
+
+/* ---------------- i18n ---------------- */
+const I18N = {
+  pt: {
+    "brand.sub":"Engenharia • ISA-5.1",
+    "nav.home":"Início","nav.generator":"Gerador","nav.batch":"Sequencial",
+    "nav.library":"Biblioteca","nav.history":"Histórico","nav.about":"Sobre",
+    "home.title1":"Gere TAGs Industriais","home.title2":"com padrão profissional",
+    "home.lead":"Gere identificações de instrumentos e equipamentos industriais seguindo padrões reconhecidos como ISA-5.1.",
+    "home.cta.start":"Começar Agora","home.cta.lib":"Ver Biblioteca","home.cta.random":"🎲 Projeto Aleatório",
+    "stats.today":"Gerados hoje","stats.fav":"Favoritos","stats.hist":"Histórico","stats.cat":"Categoria + usada",
+    "disclaimer.title":"⚠ Aviso importante:",
+    "disclaimer.text":"Este software foi desenvolvido exclusivamente para fins educacionais e para compor o portfólio de Engenharia de Controle e Automação. Os TAGs gerados representam exemplos e não devem ser utilizados como documentação oficial de engenharia sem validação por profissionais habilitados.",
+    "gen.title":"Gerador de TAG","gen.sub":"Configure os parâmetros e gere um TAG profissional.",
+    "gen.mode.isa":"Instrumentação (ISA-5.1)","gen.mode.eqp":"Equipamentos Industriais",
+    "gen.search.ph":"Buscar por nome, abreviação... (ex: pressure, motor, pressão)",
+    "gen.equip":"Equipamento","gen.area":"Área","gen.sector":"Setor","gen.num":"Número Sequencial",
+    "gen.prefix":"Prefixo (opcional)","gen.suffix":"Sufixo (opcional)","gen.sep":"Separador","gen.pad":"Padding do número",
+    "gen.btn.generate":"⚙ Gerar TAG","gen.btn.copy":"📋 Copiar","gen.btn.fav":"★ Favoritar","gen.btn.print":"🖨 Imprimir",
+    "gen.output.hint":"Configure e clique em Gerar TAG",
+    "info.title":"Informações Técnicas",
+    "batch.title":"Gerador Sequencial","batch.sub":"Gere múltiplos TAGs sequenciais e exporte para TXT ou CSV.",
+    "batch.equip":"Equipamento","batch.count":"Quantidade","batch.start":"Início","batch.area":"Área",
+    "batch.btn.generate":"🔄 Gerar Sequencial","batch.btn.copy":"📋 Copiar Tudo","batch.btn.clear":"🗑 Limpar",
+    "batch.empty":"Nenhum TAG gerado ainda.",
+    "lib.title":"Biblioteca de TAGs","lib.sub":"Explore mais de 110 tipos de instrumentos e equipamentos industriais. Clique para ver detalhes técnicos.",
+    "lib.search.ph":"Buscar na biblioteca...",
+    "hist.title":"Histórico & Favoritos","hist.recent":"Recentes","hist.fav":"Favoritos ★",
+    "hist.clear":"🗑 Limpar","hist.fav.clear":"🗑 Limpar Favoritos",
+    "about.title":"Sobre o Projeto",
+    "about.p1":"Aplicação desenvolvida por <strong>Rodrigo Cominato</strong>, estudante de Engenharia de Controle e Automação. Este projeto integra um portfólio educacional e tem como objetivo demonstrar habilidades em desenvolvimento front-end, design de interfaces industriais e aplicação de padrões de engenharia como a norma <strong>ISA-5.1</strong>.",
+    "about.p2":"Todos os recursos foram construídos em um único arquivo HTML, sem frameworks nem dependências externas, com foco em portabilidade e facilidade de publicação no GitHub Pages.",
+    "about.features":"Recursos",
+    "about.f1":"Mais de 50 instrumentos ISA-5.1 e 60 equipamentos industriais",
+    "about.f2":"Gerador individual e sequencial de TAGs",
+    "about.f3":"Exportação TXT, CSV, cópia e impressão",
+    "about.f4":"Histórico e favoritos persistentes (localStorage)",
+    "about.f5":"Interface bilíngue Português/Inglês",
+    "about.f6":"Design industrial responsivo",
+    "footer.role":"Engenharia de Controle e Automação","footer.edu":"Projeto Educacional • Portfólio de Engenharia",
+    "toast.copied":"Copiado!","toast.gen":"TAG gerado com sucesso","toast.fav":"Adicionado aos favoritos","toast.unfav":"Removido dos favoritos",
+    "toast.exp":"Exportado","toast.random":"Projeto aleatório gerado",
+    "info.k.name":"Nome","info.k.cat":"Categoria","info.k.abbr":"Abreviação","info.k.meaning":"Significado",
+    "info.k.desc":"Descrição","info.k.var":"Variável medida","info.k.ex":"Exemplo","info.k.notes":"Notas de Engenharia","info.k.app":"Aplicação Industrial",
+    "cat.isa":"Instrumentação ISA","cat.eqp":"Equipamento",
+    "empty":"— Vazio —"
+  },
+  en: {
+    "brand.sub":"Engineering • ISA-5.1",
+    "nav.home":"Home","nav.generator":"Generator","nav.batch":"Sequential",
+    "nav.library":"Library","nav.history":"History","nav.about":"About",
+    "home.title1":"Generate Industrial TAGs","home.title2":"with professional standards",
+    "home.lead":"Generate identification tags for industrial instruments and equipment following recognized standards such as ISA-5.1.",
+    "home.cta.start":"Start Now","home.cta.lib":"View Library","home.cta.random":"🎲 Random Project",
+    "stats.today":"Generated today","stats.fav":"Favorites","stats.hist":"History","stats.cat":"Most used category",
+    "disclaimer.title":"⚠ Important notice:",
+    "disclaimer.text":"This software was developed exclusively for educational purposes and to be part of a Control & Automation Engineering portfolio. The generated TAGs are examples and should not be used as official engineering documentation without validation by qualified professionals.",
+    "gen.title":"TAG Generator","gen.sub":"Configure the parameters and generate a professional TAG.",
+    "gen.mode.isa":"Instrumentation (ISA-5.1)","gen.mode.eqp":"Industrial Equipment",
+    "gen.search.ph":"Search by name, abbreviation... (e.g. pressure, motor)",
+    "gen.equip":"Equipment","gen.area":"Area","gen.sector":"Sector","gen.num":"Sequential Number",
+    "gen.prefix":"Prefix (optional)","gen.suffix":"Suffix (optional)","gen.sep":"Separator","gen.pad":"Number padding",
+    "gen.btn.generate":"⚙ Generate TAG","gen.btn.copy":"📋 Copy","gen.btn.fav":"★ Favorite","gen.btn.print":"🖨 Print",
+    "gen.output.hint":"Configure and click Generate TAG",
+    "info.title":"Technical Information",
+    "batch.title":"Sequential Generator","batch.sub":"Generate multiple sequential TAGs and export to TXT or CSV.",
+    "batch.equip":"Equipment","batch.count":"Count","batch.start":"Start","batch.area":"Area",
+    "batch.btn.generate":"🔄 Generate Sequential","batch.btn.copy":"📋 Copy All","batch.btn.clear":"🗑 Clear",
+    "batch.empty":"No TAGs generated yet.",
+    "lib.title":"TAG Library","lib.sub":"Browse more than 110 types of industrial instruments and equipment. Click for technical details.",
+    "lib.search.ph":"Search the library...",
+    "hist.title":"History & Favorites","hist.recent":"Recent","hist.fav":"Favorites ★",
+    "hist.clear":"🗑 Clear","hist.fav.clear":"🗑 Clear Favorites",
+    "about.title":"About the Project",
+    "about.p1":"Application developed by <strong>Rodrigo Cominato</strong>, a Control & Automation Engineering student. This project is part of an educational portfolio and aims to demonstrate skills in front-end development, industrial interface design and application of engineering standards such as <strong>ISA-5.1</strong>.",
+    "about.p2":"All features were built in a single HTML file, with no frameworks or external dependencies, focusing on portability and easy publishing to GitHub Pages.",
+    "about.features":"Features",
+    "about.f1":"More than 50 ISA-5.1 instruments and 60 industrial equipments",
+    "about.f2":"Single and sequential TAG generation",
+    "about.f3":"TXT, CSV export, copy and print",
+    "about.f4":"Persistent history and favorites (localStorage)",
+    "about.f5":"Bilingual Portuguese/English interface",
+    "about.f6":"Responsive industrial design",
+    "footer.role":"Control & Automation Engineering","footer.edu":"Educational Project • Engineering Portfolio",
+    "toast.copied":"Copied!","toast.gen":"TAG generated successfully","toast.fav":"Added to favorites","toast.unfav":"Removed from favorites",
+    "toast.exp":"Exported","toast.random":"Random project generated",
+    "info.k.name":"Name","info.k.cat":"Category","info.k.abbr":"Abbreviation","info.k.meaning":"Meaning",
+    "info.k.desc":"Description","info.k.var":"Measured variable","info.k.ex":"Example","info.k.notes":"Engineering notes","info.k.app":"Industrial application",
+    "cat.isa":"ISA Instrumentation","cat.eqp":"Equipment",
+    "empty":"— Empty —"
+  }
+};
+
+/* ---------------- DATASETS ---------------- */
+/* ISA-5.1 Instruments (50+) */
+const ISA = [
+  ["PT","Pressure Transmitter","Transmissor de Pressão","Pressão","Pressure","Envia sinal 4-20 mA proporcional à pressão medida.","Sends 4-20 mA signal proportional to measured pressure.","PT-101"],
+  ["PI","Pressure Indicator","Indicador de Pressão","Pressão","Pressure","Manômetro local para leitura de pressão.","Local gauge for pressure reading.","PI-102"],
+  ["PS","Pressure Switch","Pressostato","Pressão","Pressure","Chave ativada por limite de pressão.","Switch activated by pressure limit.","PS-103"],
+  ["PIC","Pressure Indicating Controller","Controlador Indicador de Pressão","Pressão","Pressure","Controlador com indicação local.","Controller with local indication.","PIC-104"],
+  ["PC","Pressure Controller","Controlador de Pressão","Pressão","Pressure","Controla malha de pressão.","Controls pressure loop.","PC-105"],
+  ["PV","Pressure Valve","Válvula de Pressão","Pressão","Pressure","Elemento final de controle de pressão.","Final control element for pressure.","PV-106"],
+  ["PDT","Differential Pressure Transmitter","Transmissor de Pressão Diferencial","Pressão Dif.","Diff. Pressure","Mede diferença entre dois pontos.","Measures difference between two points.","PDT-107"],
+  ["PDI","Differential Pressure Indicator","Indicador de Pressão Diferencial","Pressão Dif.","Diff. Pressure","Leitura local de diferencial.","Local differential reading.","PDI-108"],
+  ["TT","Temperature Transmitter","Transmissor de Temperatura","Temperatura","Temperature","Converte sinal PT100/TC em 4-20 mA.","Converts RTD/TC signal to 4-20 mA.","TT-201"],
+  ["TI","Temperature Indicator","Indicador de Temperatura","Temperatura","Temperature","Termômetro local.","Local thermometer.","TI-202"],
+  ["TS","Temperature Switch","Termostato","Temperatura","Temperature","Chave por limite térmico.","Thermal limit switch.","TS-203"],
+  ["TIC","Temperature Indicating Controller","Controlador Indicador de Temperatura","Temperatura","Temperature","Controla temperatura em malha fechada.","Controls temperature in closed loop.","TIC-204"],
+  ["TE","Temperature Element","Elemento de Temperatura","Temperatura","Temperature","Sensor primário (PT100, TC).","Primary sensor (RTD, TC).","TE-205"],
+  ["TW","Thermowell","Poço Termométrico","Temperatura","Temperature","Protege o sensor de temperatura.","Protects the temperature sensor.","TW-206"],
+  ["TV","Temperature Valve","Válvula de Temperatura","Temperatura","Temperature","Válvula de controle de temperatura.","Temperature control valve.","TV-207"],
+  ["FT","Flow Transmitter","Transmissor de Vazão","Vazão","Flow","Mede vazão de processo.","Measures process flow.","FT-301"],
+  ["FI","Flow Indicator","Indicador de Vazão","Vazão","Flow","Rotâmetro ou indicador local.","Rotameter or local indicator.","FI-302"],
+  ["FS","Flow Switch","Chave de Vazão","Vazão","Flow","Detecta presença/ausência de vazão.","Detects presence/absence of flow.","FS-303"],
+  ["FIC","Flow Indicating Controller","Controlador Indicador de Vazão","Vazão","Flow","Controla vazão em malha fechada.","Controls flow in closed loop.","FIC-304"],
+  ["FE","Flow Element","Elemento Primário de Vazão","Vazão","Flow","Placa de orifício, venturi, etc.","Orifice plate, venturi, etc.","FE-305"],
+  ["FV","Flow Valve","Válvula de Vazão","Vazão","Flow","Válvula de controle de vazão.","Flow control valve.","FV-306"],
+  ["FQI","Flow Totalizer","Totalizador de Vazão","Vazão","Flow","Integra vazão ao longo do tempo.","Integrates flow over time.","FQI-307"],
+  ["FIT","Flow Indicating Transmitter","Transmissor Indicador de Vazão","Vazão","Flow","Transmite e indica vazão.","Transmits and indicates flow.","FIT-308"],
+  ["LT","Level Transmitter","Transmissor de Nível","Nível","Level","Envia sinal proporcional ao nível.","Sends signal proportional to level.","LT-401"],
+  ["LI","Level Indicator","Indicador de Nível","Nível","Level","Visor de nível local.","Local level sight glass.","LI-402"],
+  ["LS","Level Switch","Chave de Nível","Nível","Level","Detecta nível alto/baixo.","Detects high/low level.","LS-403"],
+  ["LIC","Level Indicating Controller","Controlador Indicador de Nível","Nível","Level","Controla nível em tanque.","Controls tank level.","LIC-404"],
+  ["LG","Level Gauge","Visor de Nível","Nível","Level","Visor de vidro para leitura direta.","Sight glass for direct reading.","LG-405"],
+  ["LV","Level Valve","Válvula de Nível","Nível","Level","Válvula de controle de nível.","Level control valve.","LV-406"],
+  ["LSH","Level Switch High","Chave de Nível Alto","Nível","Level","Alarme por nível alto.","High level alarm.","LSH-407"],
+  ["LSL","Level Switch Low","Chave de Nível Baixo","Nível","Level","Alarme por nível baixo.","Low level alarm.","LSL-408"],
+  ["AT","Analytical Transmitter","Transmissor de Análise","Análise","Analysis","Mede propriedades químicas.","Measures chemical properties.","AT-501"],
+  ["AI","Analytical Indicator","Indicador Analítico","Análise","Analysis","Leitura local de composição.","Local composition reading.","AI-502"],
+  ["AIT","Analytical Indicating Transmitter","Transmissor Indicador Analítico","Análise","Analysis","pH, condutividade, O2, etc.","pH, conductivity, O2, etc.","AIT-503"],
+  ["AITT","Analytical Ind. Transm. Transducer","Transdutor de Análise","Análise","Analysis","Elemento primário analítico.","Primary analytical element.","AITT-504"],
+  ["AE","Analytical Element","Sensor Analítico","Análise","Analysis","Eletrodo de pH, célula O2.","pH electrode, O2 cell.","AE-505"],
+  ["ZT","Position Transmitter","Transmissor de Posição","Posição","Position","Mede posição de haste/válvula.","Measures valve/stem position.","ZT-601"],
+  ["ZI","Position Indicator","Indicador de Posição","Posição","Position","Indicador local de posição.","Local position indicator.","ZI-602"],
+  ["ZS","Position Switch","Chave de Posição","Posição","Position","Fim de curso.","Limit switch.","ZS-603"],
+  ["ST","Speed Transmitter","Transmissor de Velocidade","Velocidade","Speed","Mede rpm ou velocidade linear.","Measures rpm or linear speed.","ST-604"],
+  ["SI","Speed Indicator","Indicador de Velocidade","Velocidade","Speed","Tacômetro local.","Local tachometer.","SI-605"],
+  ["WT","Weight Transmitter","Transmissor de Peso","Peso","Weight","Célula de carga integrada.","Integrated load cell.","WT-606"],
+  ["WI","Weight Indicator","Indicador de Peso","Peso","Weight","Balança industrial.","Industrial scale.","WI-607"],
+  ["JT","Power Transmitter","Transmissor de Potência","Potência","Power","Mede potência elétrica.","Measures electrical power.","JT-608"],
+  ["JI","Power Indicator","Indicador de Potência","Potência","Power","Wattímetro local.","Local wattmeter.","JI-609"],
+  ["ET","Voltage Transmitter","Transmissor de Tensão","Tensão","Voltage","Mede tensão elétrica.","Measures voltage.","ET-610"],
+  ["EI","Voltage Indicator","Indicador de Tensão","Tensão","Voltage","Voltímetro.","Voltmeter.","EI-611"],
+  ["IT","Current Transmitter","Transmissor de Corrente","Corrente","Current","Mede corrente elétrica.","Measures current.","IT-612"],
+  ["II","Current Indicator","Indicador de Corrente","Corrente","Current","Amperímetro.","Ammeter.","II-613"],
+  ["VT","Vibration Transmitter","Transmissor de Vibração","Vibração","Vibration","Mede vibração de máquinas.","Measures machinery vibration.","VT-614"],
+  ["VI","Vibration Indicator","Indicador de Vibração","Vibração","Vibration","Leitura local de vibração.","Local vibration reading.","VI-615"],
+  ["MT","Moisture Transmitter","Transmissor de Umidade","Umidade","Moisture","Mede umidade relativa.","Measures relative humidity.","MT-616"],
+  ["DT","Density Transmitter","Transmissor de Densidade","Densidade","Density","Densímetro em linha.","In-line densitometer.","DT-617"],
+  ["QT","Quality Transmitter","Transmissor de Qualidade","Qualidade","Quality","Parâmetro de qualidade genérico.","Generic quality parameter.","QT-618"],
+  ["XV","Solenoid / On-Off Valve","Válvula Solenoide/On-Off","Diversos","Misc","Válvula liga/desliga.","On/off valve.","XV-619"],
+  ["HV","Hand Valve","Válvula Manual","Diversos","Misc","Operada manualmente.","Manually operated.","HV-620"],
+  ["HS","Hand Switch","Chave Manual","Diversos","Misc","Botoeira ou seletor.","Push-button or selector.","HS-621"],
+  ["UY","Computing Relay","Relé Computacional","Diversos","Misc","Lógica computacional.","Computing logic.","UY-622"]
+];
+
+/* Industrial Equipment (60+) */
+const EQP = [
+  ["MTR","Motor","Motor Elétrico","Elétrica","Electrical","Motor de indução trifásico.","Three-phase induction motor.","MTR-01"],
+  ["PMP","Pump","Bomba","Fluidos","Fluids","Bomba centrífuga.","Centrifugal pump.","PMP-01"],
+  ["VLV","Valve","Válvula","Fluidos","Fluids","Válvula manual/automática.","Manual/automatic valve.","VLV-01"],
+  ["PLC","PLC","CLP","Controle","Control","Controlador Lógico Programável.","Programmable Logic Controller.","PLC-01"],
+  ["HMI","HMI","IHM","Controle","Control","Interface Homem-Máquina.","Human-Machine Interface.","HMI-01"],
+  ["CB","Circuit Breaker","Disjuntor","Elétrica","Electrical","Proteção contra sobrecorrente.","Overcurrent protection.","CB-01"],
+  ["K","Contactor","Contator","Elétrica","Electrical","Chaveamento de cargas de potência.","Power load switching.","K-01"],
+  ["CR","Relay","Relé","Elétrica","Electrical","Relé de controle.","Control relay.","CR-01"],
+  ["TR","Transformer","Transformador","Elétrica","Electrical","Transformação de tensão.","Voltage transformation.","TR-01"],
+  ["VFD","VFD","Inversor de Frequência","Elétrica","Electrical","Variable Frequency Drive.","Variable Frequency Drive.","VFD-01"],
+  ["SST","Soft Starter","Soft Starter","Elétrica","Electrical","Partida suave para motores.","Soft motor starting.","SST-01"],
+  ["CMP","Compressor","Compressor","Fluidos","Fluids","Compressor de ar/gás.","Air/gas compressor.","CMP-01"],
+  ["FAN","Fan","Ventilador","Fluidos","Fluids","Ventilador industrial.","Industrial fan.","FAN-01"],
+  ["CV","Conveyor","Esteira Transportadora","Mecânica","Mechanical","Transporte de material.","Material transport.","CV-01"],
+  ["GBX","Gearbox","Redutor","Mecânica","Mechanical","Redução de velocidade mecânica.","Mechanical speed reduction.","GBX-01"],
+  ["PS","Power Supply","Fonte de Alimentação","Elétrica","Electrical","Fonte 24 Vcc.","24 Vdc power supply.","PS-01"],
+  ["ENC","Encoder","Encoder","Controle","Control","Sensor de posição rotativa.","Rotary position sensor.","ENC-01"],
+  ["SM","Servo Motor","Servo Motor","Elétrica","Electrical","Motor de alta precisão.","High-precision motor.","SM-01"],
+  ["SD","Servo Drive","Servo Drive","Elétrica","Electrical","Driver para servo motor.","Servo motor driver.","SD-01"],
+  ["RBT","Robot","Robô","Automação","Automation","Manipulador robótico.","Robotic manipulator.","RBT-01"],
+  ["SNS","Sensor","Sensor","Controle","Control","Sensor genérico.","Generic sensor.","SNS-01"],
+  ["TK","Tank","Tanque","Processo","Process","Vaso de armazenamento.","Storage vessel.","TK-01"],
+  ["HX","Heat Exchanger","Trocador de Calor","Processo","Process","Casco e tubos.","Shell and tube.","HX-01"],
+  ["BLR","Boiler","Caldeira","Processo","Process","Geração de vapor.","Steam generation.","BLR-01"],
+  ["CT","Cooling Tower","Torre de Resfriamento","Processo","Process","Resfriamento evaporativo.","Evaporative cooling.","CT-01"],
+  ["RX","Reactor","Reator","Processo","Process","Reator químico.","Chemical reactor.","RX-01"],
+  ["SEP","Separator","Separador","Processo","Process","Separação líquido/gás.","Liquid/gas separation.","SEP-01"],
+  ["FIL","Filter","Filtro","Processo","Process","Filtro de processo.","Process filter.","FIL-01"],
+  ["MX","Mixer","Misturador","Processo","Process","Agitador industrial.","Industrial agitator.","MX-01"],
+  ["AGT","Agitator","Agitador","Processo","Process","Agitador de tanque.","Tank agitator.","AGT-01"],
+  ["CYC","Cyclone","Ciclone","Processo","Process","Separação centrífuga.","Centrifugal separation.","CYC-01"],
+  ["DRY","Dryer","Secador","Processo","Process","Secador industrial.","Industrial dryer.","DRY-01"],
+  ["FRN","Furnace","Forno","Processo","Process","Forno industrial.","Industrial furnace.","FRN-01"],
+  ["CRSH","Crusher","Britador","Mecânica","Mechanical","Britagem de materiais.","Material crushing.","CRSH-01"],
+  ["MIL","Mill","Moinho","Mecânica","Mechanical","Moagem.","Grinding.","MIL-01"],
+  ["SCR","Screw Conveyor","Rosca Transportadora","Mecânica","Mechanical","Transporte helicoidal.","Helical transport.","SCR-01"],
+  ["ELV","Elevator","Elevador de Canecas","Mecânica","Mechanical","Elevação vertical.","Vertical lifting.","ELV-01"],
+  ["HOP","Hopper","Silo/Funil","Processo","Process","Armazenagem de sólidos.","Solids storage.","HOP-01"],
+  ["SIL","Silo","Silo","Processo","Process","Silo de armazenagem.","Storage silo.","SIL-01"],
+  ["VES","Vessel","Vaso de Pressão","Processo","Process","Vaso pressurizado.","Pressurized vessel.","VES-01"],
+  ["COL","Column","Coluna","Processo","Process","Coluna de destilação.","Distillation column.","COL-01"],
+  ["DIST","Distiller","Destilador","Processo","Process","Sistema de destilação.","Distillation system.","DIST-01"],
+  ["CENT","Centrifuge","Centrífuga","Processo","Process","Separação por centrifugação.","Centrifugal separation.","CENT-01"],
+  ["EXT","Extruder","Extrusora","Processo","Process","Extrusão de material.","Material extrusion.","EXT-01"],
+  ["INJ","Injector","Injetora","Processo","Process","Injeção de polímero.","Polymer injection.","INJ-01"],
+  ["PRS","Press","Prensa","Mecânica","Mechanical","Prensa hidráulica.","Hydraulic press.","PRS-01"],
+  ["WLD","Welder","Máquina de Solda","Mecânica","Mechanical","Solda industrial.","Industrial welder.","WLD-01"],
+  ["CNC","CNC Machine","Máquina CNC","Automação","Automation","Comando Numérico Computadorizado.","Computer Numerical Control.","CNC-01"],
+  ["LT","Lathe","Torno","Mecânica","Mechanical","Torno industrial.","Industrial lathe.","LT-01"],
+  ["DRL","Drill","Furadeira","Mecânica","Mechanical","Furadeira de bancada/CNC.","Bench/CNC drill.","DRL-01"],
+  ["GRD","Grinder","Retífica","Mecânica","Mechanical","Retificadora industrial.","Industrial grinder.","GRD-01"],
+  ["UPS","UPS","No-break","Elétrica","Electrical","Fonte ininterrupta.","Uninterruptible Power Supply.","UPS-01"],
+  ["GEN","Generator","Gerador","Elétrica","Electrical","Grupo gerador.","Generator set.","GEN-01"],
+  ["BAT","Battery Bank","Banco de Baterias","Elétrica","Electrical","Armazenagem elétrica.","Electrical storage.","BAT-01"],
+  ["SWG","Switchgear","Painel Elétrico","Elétrica","Electrical","Painel de manobra.","Switchgear panel.","SWG-01"],
+  ["MCC","MCC","CCM","Elétrica","Electrical","Centro de Controle de Motores.","Motor Control Center.","MCC-01"],
+  ["JB","Junction Box","Caixa de Passagem","Elétrica","Electrical","Caixa de junção elétrica.","Electrical junction box.","JB-01"],
+  ["DP","Distribution Panel","Painel de Distribuição","Elétrica","Electrical","Distribuição de energia.","Power distribution.","DP-01"],
+  ["ACT","Actuator","Atuador","Automação","Automation","Atuador pneumático/elétrico.","Pneumatic/electric actuator.","ACT-01"],
+  ["SOL","Solenoid","Solenoide","Automação","Automation","Solenoide de comando.","Command solenoid.","SOL-01"],
+  ["CYL","Cylinder","Cilindro","Automação","Automation","Cilindro pneumático/hidráulico.","Pneumatic/hydraulic cylinder.","CYL-01"],
+  ["ALM","Alarm","Alarme","Segurança","Safety","Alarme sonoro/visual.","Audible/visual alarm.","ALM-01"],
+  ["EMG","Emergency Stop","Parada de Emergência","Segurança","Safety","Botão de emergência.","Emergency stop button.","EMG-01"],
+  ["SCN","Safety Scanner","Scanner de Segurança","Segurança","Safety","Scanner a laser.","Laser scanner.","SCN-01"],
+  ["LGT","Light Curtain","Cortina de Luz","Segurança","Safety","Barreira óptica de segurança.","Optical safety barrier.","LGT-01"]
+];
+
+/* Build unified library with rich metadata */
+function normalize(list, kind){
+  return list.map((r,i)=>({
+    id: kind+"-"+i,
+    kind, // "isa" | "eqp"
+    abbr: r[0],
+    nameEn: r[1],
+    namePt: r[2],
+    categoryPt: r[3],
+    categoryEn: r[4],
+    descPt: r[5],
+    descEn: r[6],
+    example: r[7],
+    // extra
+    variablePt: kind==="isa" ? r[3] : "—",
+    variableEn: kind==="isa" ? r[4] : "—",
+    meaning: r[1] // English full name is the meaning
+  }));
+}
+const LIB_ISA = normalize(ISA,"isa");
+const LIB_EQP = normalize(EQP,"eqp");
+const LIB_ALL = [...LIB_ISA, ...LIB_EQP];
+
+/* ---------------- APP CLASS ---------------- */
+class TagApp {
+  constructor(){
+    this.lang = localStorage.getItem("tg.lang") || "pt";
+    this.mode = localStorage.getItem("tg.mode") || "isa";
+    this.history = JSON.parse(localStorage.getItem("tg.hist") || "[]");
+    this.favorites = JSON.parse(localStorage.getItem("tg.fav") || "[]");
+    this.batch = [];
+    this.currentTag = null;
+    this.currentItem = null;
+    this.libFilter = "all";
+    this._init();
+  }
+  t(k){ return (I18N[this.lang] && I18N[this.lang][k]) || k; }
+  _init(){
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("langSelect").value = this.lang;
+    document.getElementById("langSelect").addEventListener("change", e=>{
+      this.lang = e.target.value; localStorage.setItem("tg.lang", this.lang); this.applyLang(); this.renderAll();
+    });
+    document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click", ()=>this.showSection(t.dataset.tab)));
+    document.querySelectorAll(".mode-toggle button").forEach(b=>b.addEventListener("click",()=>{
+      document.querySelectorAll(".mode-toggle button").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active");
+      this.mode = b.dataset.mode; localStorage.setItem("tg.mode", this.mode);
+      this.fillEquipSelects();
+    }));
+    // Set active mode button
+    document.querySelectorAll(".mode-toggle button").forEach(b=>{
+      b.classList.toggle("active", b.dataset.mode===this.mode);
+    });
+    document.getElementById("search").addEventListener("input", e=>this.filterSelect(e.target.value));
+    document.getElementById("libSearch").addEventListener("input", e=>this.renderLibrary(e.target.value));
+
+    this.applyLang();
+    this.fillEquipSelects();
+    this.renderAll();
+  }
+  applyLang(){
+    document.documentElement.lang = this.lang === "pt" ? "pt-BR" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      const k = el.getAttribute("data-i18n");
+      el.innerHTML = this.t(k);
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+      el.placeholder = this.t(el.getAttribute("data-i18n-ph"));
+    });
+  }
+  showSection(id){
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    document.querySelector(`.tab[data-tab="${id}"]`).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  currentDataset(){ return this.mode === "isa" ? LIB_ISA : LIB_EQP; }
+  fillEquipSelects(filter=""){
+    const list = this.currentDataset();
+    const q = (filter||"").toLowerCase().trim();
+    const filtered = q ? list.filter(x =>
+      x.abbr.toLowerCase().includes(q) ||
+      x.nameEn.toLowerCase().includes(q) ||
+      x.namePt.toLowerCase().includes(q) ||
+      x.categoryEn.toLowerCase().includes(q) ||
+      x.categoryPt.toLowerCase().includes(q)
+    ) : list;
+    const opts = filtered.map(x=>`<option value="${x.id}">${x.abbr} — ${this.lang==="pt"?x.namePt:x.nameEn}</option>`).join("");
+    document.getElementById("equipSelect").innerHTML = opts || `<option>—</option>`;
+    // batch equipment: use both datasets
+    const all = [...LIB_ISA, ...LIB_EQP];
+    document.getElementById("bEquip").innerHTML = all.map(x=>`<option value="${x.id}">${x.abbr} — ${this.lang==="pt"?x.namePt:x.nameEn}</option>`).join("");
+  }
+  filterSelect(v){ this.fillEquipSelects(v); }
+  getItemById(id){ return LIB_ALL.find(x=>x.id===id); }
+
+  /* -------- Generate single -------- */
+  generate(){
+    const id = document.getElementById("equipSelect").value;
+    const it = this.getItemById(id); if(!it){ this.toast("—"); return; }
+    const area = document.getElementById("area").value.trim();
+    const sector = document.getElementById("sector").value.trim();
+    const num = parseInt(document.getElementById("num").value||"1",10);
+    const prefix = document.getElementById("prefix").value.trim();
+    const suffix = document.getElementById("suffix").value.trim();
+    const sep = document.getElementById("sep").value;
+    const pad = parseInt(document.getElementById("pad").value||"0",10);
+    const numStr = pad>0 ? String(num).padStart(pad,"0") : String(num);
+    const parts = [prefix, it.abbr, area, sector, numStr, suffix].filter(x=>x!=="" && x!=null);
+    const tag = parts.join(sep);
+    this.currentTag = tag;
+    this.currentItem = it;
+    document.getElementById("tagResult").textContent = tag;
+    document.getElementById("tagResultSub").textContent = (this.lang==="pt"?it.namePt:it.nameEn)+" • "+(this.lang==="pt"?it.categoryPt:it.categoryEn);
+    this.renderInfo(it);
+    this.addHistory(tag, it);
+    this.toast(this.t("toast.gen"));
+  }
+  renderInfo(it){
+    const box = document.getElementById("infoCard");
+    box.style.display = "block";
+    const t = k=>this.t(k);
+    const nm = this.lang==="pt"?it.namePt:it.nameEn;
+    const cat = this.lang==="pt"?it.categoryPt:it.categoryEn;
+    const desc = this.lang==="pt"?it.descPt:it.descEn;
+    const vr = this.lang==="pt"?it.variablePt:it.variableEn;
+    document.getElementById("infoBody").innerHTML = `
+      <div class="info-row"><span class="k">${t("info.k.name")}</span><span class="v">${nm}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.cat")}</span><span class="v">${cat}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.abbr")}</span><span class="v" style="font-family:var(--mono);color:var(--orange)">${it.abbr}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.meaning")}</span><span class="v">${it.meaning}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.var")}</span><span class="v">${vr}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.desc")}</span><span class="v">${desc}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.ex")}</span><span class="v" style="font-family:var(--mono)">${it.example}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.notes")}</span><span class="v">${it.kind==="isa"?"ISA-5.1 compliant":"Industrial equipment convention"}</span></div>
+    `;
+  }
+  copyTag(){
+    if(!this.currentTag){ return; }
+    navigator.clipboard.writeText(this.currentTag).then(()=>this.toast(this.t("toast.copied")));
+  }
+  favoriteCurrent(){
+    if(!this.currentTag) return;
+    const key = this.currentTag;
+    const idx = this.favorites.findIndex(x=>x.tag===key);
+    if(idx>=0){ this.favorites.splice(idx,1); this.toast(this.t("toast.unfav")); }
+    else{ this.favorites.unshift({tag:key, itemId:this.currentItem.id, at:Date.now()}); this.toast(this.t("toast.fav")); }
+    localStorage.setItem("tg.fav", JSON.stringify(this.favorites));
+    this.renderAll();
+  }
+
+  /* -------- Batch -------- */
+  generateBatch(){
+    const id = document.getElementById("bEquip").value;
+    const it = this.getItemById(id); if(!it) return;
+    const count = parseInt(document.getElementById("bCount").value,10);
+    const start = parseInt(document.getElementById("bStart").value||"1",10);
+    const area = document.getElementById("bArea").value.trim();
+    this.batch = [];
+    for(let i=0;i<count;i++){
+      const numStr = String(start+i).padStart(3,"0");
+      const parts = [it.abbr, area, numStr].filter(Boolean);
+      this.batch.push({tag: parts.join("-"), item: it});
+    }
+    this.renderBatch();
+    this.batch.forEach(b=>this.addHistory(b.tag, b.item, /*silent*/true));
+    this.persistHistory();
+    this.toast(this.t("toast.gen"));
+  }
+  renderBatch(){
+    const box = document.getElementById("batchList");
+    if(!this.batch.length){ box.innerHTML = `<div class="muted" style="text-align:center;padding:20px">${this.t("batch.empty")}</div>`; return; }
+    box.innerHTML = this.batch.map(b=>`<div class="row"><span class="t">${b.tag}</span><span class="d">${this.lang==="pt"?b.item.namePt:b.item.nameEn}</span></div>`).join("");
+  }
+  exportBatch(kind){
+    if(!this.batch.length) return;
+    let content, mime, name;
+    if(kind==="txt"){
+      content = this.batch.map(b=>b.tag).join("\n");
+      mime = "text/plain"; name = "tags.txt";
+    } else {
+      const header = "TAG,Name,Abbreviation,Category\n";
+      content = header + this.batch.map(b=>{
+        const nm = this.lang==="pt"?b.item.namePt:b.item.nameEn;
+        const cat = this.lang==="pt"?b.item.categoryPt:b.item.categoryEn;
+        return `${b.tag},"${nm}",${b.item.abbr},"${cat}"`;
+      }).join("\n");
+      mime = "text/csv"; name = "tags.csv";
+    }
+    this.download(content, name, mime);
+    this.toast(this.t("toast.exp"));
+  }
+  copyBatch(){
+    if(!this.batch.length) return;
+    navigator.clipboard.writeText(this.batch.map(b=>b.tag).join("\n")).then(()=>this.toast(this.t("toast.copied")));
+  }
+  clearBatch(){ this.batch = []; this.renderBatch(); }
+
+  /* -------- Random Project -------- */
+  randomProject(){
+    const mix = ["MTR","PMP","VLV","PLC","HMI","VFD","XV","PT","TT","FT","LT","PS","LS","PIC","LIC","FIC","TIC","CB","K","SNS","SD","SM","ENC","CMP","FAN","CV","ACT","SOL","CYL","EMG"];
+    this.batch = [];
+    for(let i=0;i<30;i++){
+      const abbr = mix[Math.floor(Math.random()*mix.length)];
+      const it = LIB_ALL.find(x=>x.abbr===abbr) || LIB_ALL[0];
+      const area = String(1+Math.floor(Math.random()*4)).padStart(2,"0");
+      const num = String(1+Math.floor(Math.random()*99)).padStart(3,"0");
+      this.batch.push({tag: `${it.abbr}-${area}-${num}`, item: it});
+    }
+    this.showSection("batch");
+    this.renderBatch();
+    this.batch.forEach(b=>this.addHistory(b.tag, b.item, true));
+    this.persistHistory();
+    this.toast(this.t("toast.random"));
+  }
+
+  /* -------- History / Favorites -------- */
+  addHistory(tag, item, silent){
+    this.history.unshift({tag, itemId:item.id, at:Date.now()});
+    if(this.history.length>500) this.history.length = 500;
+    if(!silent) this.persistHistory();
+    if(!silent) this.renderStats();
+    if(!silent) this.renderHistory();
+  }
+  persistHistory(){ localStorage.setItem("tg.hist", JSON.stringify(this.history)); this.renderStats(); this.renderHistory(); }
+  renderHistory(){
+    const box = document.getElementById("histList");
+    if(!this.history.length){ box.innerHTML = `<div class="muted" style="text-align:center;padding:16px">${this.t("empty")}</div>`; }
+    else box.innerHTML = this.history.slice(0,100).map(h=>{
+      const it = this.getItemById(h.itemId);
+      return `<div class="row"><span class="t">${h.tag}</span><span class="d">${it?(this.lang==="pt"?it.namePt:it.nameEn):""}</span></div>`;
+    }).join("");
+    const fbox = document.getElementById("favList");
+    if(!this.favorites.length){ fbox.innerHTML = `<div class="muted" style="text-align:center;padding:16px">${this.t("empty")}</div>`; }
+    else fbox.innerHTML = this.favorites.map(h=>{
+      const it = this.getItemById(h.itemId);
+      return `<div class="row"><span class="t">${h.tag}</span><span class="d">${it?(this.lang==="pt"?it.namePt:it.nameEn):""}</span></div>`;
+    }).join("");
+  }
+  clearHistory(){ this.history = []; this.persistHistory(); }
+  clearFav(){ this.favorites = []; localStorage.setItem("tg.fav","[]"); this.renderHistory(); this.renderStats(); }
+  exportHistory(kind){
+    if(!this.history.length) return;
+    let content, name, mime;
+    if(kind==="txt"){ content = this.history.map(h=>h.tag).join("\n"); name="history.txt"; mime="text/plain"; }
+    else{ content = "TAG,Date\n"+this.history.map(h=>`${h.tag},${new Date(h.at).toISOString()}`).join("\n"); name="history.csv"; mime="text/csv"; }
+    this.download(content,name,mime);
+    this.toast(this.t("toast.exp"));
+  }
+
+  /* -------- Stats -------- */
+  renderStats(){
+    const today = new Date(); today.setHours(0,0,0,0);
+    const t0 = today.getTime();
+    const todayCount = this.history.filter(h=>h.at>=t0).length;
+    document.getElementById("statToday").textContent = todayCount;
+    document.getElementById("statFav").textContent = this.favorites.length;
+    document.getElementById("statHist").textContent = this.history.length;
+    // most used category
+    const counts = {};
+    this.history.forEach(h=>{
+      const it = this.getItemById(h.itemId);
+      if(!it) return;
+      const c = this.lang==="pt"?it.categoryPt:it.categoryEn;
+      counts[c] = (counts[c]||0)+1;
+    });
+    const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+    document.getElementById("statCat").textContent = top ? top[0] : "—";
+  }
+
+  /* -------- Library -------- */
+  renderLibrary(filter=""){
+    const chipsBox = document.getElementById("libChips");
+    const cats = ["all","isa","eqp"];
+    const labels = {all: this.lang==="pt"?"Todos":"All", isa: this.t("cat.isa"), eqp: this.t("cat.eqp")};
+    chipsBox.innerHTML = cats.map(c=>`<span class="chip ${this.libFilter===c?'on':''}" onclick="app.setLibFilter('${c}')">${labels[c]}</span>`).join("");
+
+    const q = (filter||"").toLowerCase().trim();
+    let list = LIB_ALL;
+    if(this.libFilter!=="all") list = list.filter(x=>x.kind===this.libFilter);
+    if(q) list = list.filter(x=>
+      x.abbr.toLowerCase().includes(q)||
+      x.nameEn.toLowerCase().includes(q)||
+      x.namePt.toLowerCase().includes(q)||
+      x.categoryEn.toLowerCase().includes(q)||
+      x.categoryPt.toLowerCase().includes(q)
+    );
+    const grid = document.getElementById("libraryGrid");
+    grid.innerHTML = list.map(x=>{
+      const fav = this.favorites.some(f=>f.itemId===x.id);
+      return `<div class="lib-item" onclick="app.openModal('${x.id}')" role="button" tabindex="0">
+        <span class="star ${fav?'on':''}" onclick="event.stopPropagation();app.toggleLibFav('${x.id}')">★</span>
+        <div class="abbr">${x.abbr}</div>
+        <div class="name">${this.lang==="pt"?x.namePt:x.nameEn}</div>
+        <div class="cat">${this.lang==="pt"?x.categoryPt:x.categoryEn}</div>
+      </div>`;
+    }).join("") || `<div class="muted">${this.t("empty")}</div>`;
+  }
+  setLibFilter(f){ this.libFilter = f; this.renderLibrary(document.getElementById("libSearch").value); }
+  toggleLibFav(id){
+    const it = this.getItemById(id); if(!it) return;
+    const key = it.example;
+    const idx = this.favorites.findIndex(f=>f.itemId===id);
+    if(idx>=0){ this.favorites.splice(idx,1); this.toast(this.t("toast.unfav")); }
+    else{ this.favorites.unshift({tag:key, itemId:id, at:Date.now()}); this.toast(this.t("toast.fav")); }
+    localStorage.setItem("tg.fav", JSON.stringify(this.favorites));
+    this.renderAll();
+  }
+  openModal(id){
+    const it = this.getItemById(id); if(!it) return;
+    document.getElementById("modalTitle").textContent = it.abbr + " — " + (this.lang==="pt"?it.namePt:it.nameEn);
+    const t = k=>this.t(k);
+    document.getElementById("modalBody").innerHTML = `
+      <div class="info-row"><span class="k">Português</span><span class="v">${it.namePt}</span></div>
+      <div class="info-row"><span class="k">English</span><span class="v">${it.nameEn}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.abbr")}</span><span class="v" style="font-family:var(--mono);color:var(--orange)">${it.abbr}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.meaning")}</span><span class="v">${it.meaning}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.cat")}</span><span class="v">${this.lang==="pt"?it.categoryPt:it.categoryEn}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.app")}</span><span class="v">${this.lang==="pt"?it.descPt:it.descEn}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.ex")}</span><span class="v" style="font-family:var(--mono)">${it.example}</span></div>
+      <div class="info-row"><span class="k">${t("info.k.notes")}</span><span class="v">${it.kind==="isa"?"ISA-5.1 compliant":"Industrial equipment convention"}</span></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" onclick="app.useFromLibrary('${it.id}')">${this.lang==="pt"?"Usar no Gerador":"Use in Generator"}</button>
+        <button class="btn ghost small" onclick="app.toggleLibFav('${it.id}')">★ ${this.lang==="pt"?"Favoritar":"Favorite"}</button>
+      </div>
+    `;
+    document.getElementById("modal").classList.add("on");
+  }
+  closeModal(){ document.getElementById("modal").classList.remove("on"); }
+  useFromLibrary(id){
+    const it = this.getItemById(id); if(!it) return;
+    this.mode = it.kind;
+    localStorage.setItem("tg.mode", this.mode);
+    document.querySelectorAll(".mode-toggle button").forEach(b=>b.classList.toggle("active", b.dataset.mode===this.mode));
+    this.fillEquipSelects();
+    document.getElementById("equipSelect").value = id;
+    this.closeModal();
+    this.showSection("generator");
+  }
+
+  /* -------- Utilities -------- */
+  download(content, name, mime){
+    const blob = new Blob([content], {type:mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 500);
+  }
+  toast(msg){
+    const el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("on");
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(()=>el.classList.remove("on"), 2200);
+  }
+  renderAll(){
+    this.fillEquipSelects();
+    this.renderStats();
+    this.renderHistory();
+    this.renderLibrary();
+    this.renderBatch();
+  }
+}
+
+const app = new TagApp();
+
+// Keyboard: ESC closes modal
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") app.closeModal(); });
+</script>
+</body>
+</html>
