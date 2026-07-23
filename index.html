@@ -11,7 +11,7 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Industrial TAG Generator | Rodrigo Cominato</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231B1B1B'/><text x='50%25' y='58%25' font-family='Arial' font-size='28' font-weight='bold' fill='%23D97706' text-anchor='middle'>TG</text></svg>" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231C1410'/><path d='M14 30 L30 14 L50 14 L50 34 L34 50 Z' fill='none' stroke='%23E08B2E' stroke-width='4' stroke-linejoin='round'/><circle cx='40' cy='24' r='4' fill='%23E08B2E'/></svg>" />
 <style>
 /* ================================================================
    Industrial TAG Generator - Rodrigo Cominato
@@ -19,19 +19,19 @@
    Palette: #1B1B1B #4E342E #A65D3B #D97706 #F5E6D3
 ================================================================ */
 :root{
-  --black:#1B1B1B;
-  --brown:#4E342E;
-  --terracotta:#A65D3B;
-  --orange:#D97706;
-  --beige:#F5E6D3;
-  --bg:#141414;
-  --panel:#1f1f1f;
-  --panel-2:#262322;
-  --border:#3a2f2a;
-  --text:#F5E6D3;
-  --muted:#c9b79c;
-  --danger:#e05a3a;
-  --success:#4caf7a;
+  --black:#1C1410;
+  --brown:#5C3A21;
+  --terracotta:#C1592C;
+  --orange:#E08B2E;
+  --beige:#F0E1C6;
+  --bg:#18120e;
+  --panel:#221a13;
+  --panel-2:#2b2016;
+  --border:#4a3323;
+  --text:#F0E1C6;
+  --muted:#c7ab84;
+  --danger:#c1442c;
+  --success:#7a9a5a;
   --radius:14px;
   --shadow:0 10px 30px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35);
   --shadow-sm:0 4px 12px rgba(0,0,0,.35);
@@ -43,9 +43,9 @@
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);scroll-behavior:smooth}
 body{
   background:
-    radial-gradient(1200px 600px at 90% -10%, rgba(217,119,6,.08), transparent 60%),
-    radial-gradient(900px 500px at -10% 20%, rgba(166,93,59,.09), transparent 60%),
-    linear-gradient(180deg, #141414 0%, #191614 100%);
+    radial-gradient(1200px 600px at 90% -10%, rgba(224,139,46,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(193,89,44,.10), transparent 60%),
+    linear-gradient(180deg, #18120e 0%, #1d1610 100%);
   min-height:100vh;
 }
 a{color:var(--orange);text-decoration:none}
@@ -126,7 +126,7 @@ main{max-width:1240px;margin:0 auto;padding:0 22px 60px}
   padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);
   transition:var(--transition);font-size:.92rem;display:inline-flex;align-items:center;gap:8px;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(217,119,6,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(224,139,46,.35)}
 .btn.ghost{background:transparent;color:var(--beige);border:1px solid var(--border)}
 .btn.ghost:hover{background:var(--panel);border-color:var(--orange)}
 .btn.small{padding:7px 12px;font-size:.8rem}
@@ -145,7 +145,7 @@ main{max-width:1240px;margin:0 auto;padding:0 22px 60px}
 
 /* Disclaimer */
 .disclaimer{
-  background:linear-gradient(135deg, rgba(217,119,6,.10), rgba(78,52,46,.10));
+  background:linear-gradient(135deg, rgba(224,139,46,.10), rgba(92,58,33,.14));
   border-left:4px solid var(--orange);border-radius:12px;padding:16px 18px;margin:22px 0;
   color:var(--beige);
 }
@@ -280,11 +280,9 @@ footer strong{color:var(--beige)}
   <div class="appbar-inner">
     <div class="brand" onclick="app.showSection('home')" role="button" tabindex="0" aria-label="Home">
       <div class="brand-logo" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 7h11l5 5v5H4z"/>
-          <circle cx="9" cy="17" r="2"/>
-          <circle cx="17" cy="17" r="2"/>
-          <path d="M12 7V4"/>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 3 3 11v6l4 4h6l8-8V3z"/>
+          <circle cx="8.5" cy="8.5" r="1.6" fill="#fff" stroke="none"/>
         </svg>
       </div>
       <div>
@@ -295,12 +293,9 @@ footer strong{color:var(--beige)}
     <div class="spacer"></div>
     <div class="top-actions">
       <select id="langSelect" class="lang-select" aria-label="Language">
-        <option value="pt">🇧🇷 PT</option>
-        <option value="en">🇺🇸 EN</option>
+        <option value="pt">PT</option>
+        <option value="en">EN</option>
       </select>
-      <a class="icon-btn" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.7 5.5.7 11.8c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.6v-2c-3.1.7-3.8-1.5-3.8-1.5-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.6 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1.1.9-.2 1.8-.4 2.8-.4s1.9.1 2.8.4c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.4-2.6 5.3-5.1 5.6.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.5-1.5 7.7-5.7 7.7-10.7C23.3 5.5 18.3.5 12 .5z"/></svg>
-      </a>
       <div class="avatar" title="Rodrigo Cominato">
         <img src="foto_rodrigo.png" alt="Rodrigo Cominato" onerror="this.style.display='none';this.parentNode.innerHTML='RC'"/>
       </div>
@@ -323,12 +318,12 @@ footer strong{color:var(--beige)}
 <section id="home" class="section active" role="tabpanel">
   <div class="hero">
     <div>
-      <h1><span data-i18n="home.title1">Gere TAGs Industriais</span> <span class="accent" data-i18n="home.title2">com padrão profissional</span></h1>
-      <p class="lead" data-i18n="home.lead">Gere identificações de instrumentos e equipamentos industriais seguindo padrões reconhecidos como ISA-5.1.</p>
+      <h1><span data-i18n="home.title1">Gere TAGs</span> <span class="accent" data-i18n="home.title2">Industriais</span></h1>
+      <p class="lead" data-i18n="home.lead">Gere identificações de instrumentos e equipamentos industriais.</p>
       <div class="hero-cta">
         <button class="btn" onclick="app.showSection('generator')"><span data-i18n="home.cta.start">Começar Agora</span> →</button>
         <button class="btn ghost" onclick="app.showSection('library')" data-i18n="home.cta.lib">Ver Biblioteca</button>
-        <button class="btn ghost" onclick="app.randomProject()" data-i18n="home.cta.random">🎲 Projeto Aleatório</button>
+        <button class="btn ghost" onclick="app.randomProject()" data-i18n="home.cta.random">🔀 Projeto Aleatório</button>
       </div>
       <div class="stats">
         <div class="stat"><div class="val" id="statToday">0</div><div class="lbl" data-i18n="stats.today">Gerados hoje</div></div>
@@ -376,7 +371,7 @@ footer strong{color:var(--beige)}
   </div>
 
   <div class="disclaimer" role="note">
-    <strong data-i18n="disclaimer.title">⚠ Aviso importante:</strong>
+    <strong data-i18n="disclaimer.title">🔶 Aviso importante:</strong>
     <span data-i18n="disclaimer.text">Este software foi desenvolvido exclusivamente para fins educacionais e para compor o portfólio de Engenharia de Controle e Automação. Os TAGs gerados representam exemplos e não devem ser utilizados como documentação oficial de engenharia sem validação por profissionais habilitados.</span>
   </div>
 </section>
@@ -385,7 +380,7 @@ footer strong{color:var(--beige)}
 <section id="generator" class="section" role="tabpanel">
   <div class="card">
     <h2 data-i18n="gen.title">Gerador de TAG</h2>
-    <p class="muted" data-i18n="gen.sub">Configure os parâmetros e gere um TAG profissional.</p>
+    <p class="muted" data-i18n="gen.sub">Configure os parâmetros e gere um TAG.</p>
 
     <div class="mode-toggle" role="tablist">
       <button class="active" data-mode="isa" data-i18n="gen.mode.isa">Instrumentação (ISA-5.1)</button>
@@ -444,7 +439,7 @@ footer strong{color:var(--beige)}
     </div>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-      <button class="btn" onclick="app.generate()"><span data-i18n="gen.btn.generate">⚙ Gerar TAG</span></button>
+      <button class="btn" onclick="app.generate()"><span data-i18n="gen.btn.generate">🏷 Gerar TAG</span></button>
       <button class="btn ghost small" onclick="app.copyTag()" data-i18n="gen.btn.copy">📋 Copiar</button>
       <button class="btn ghost small" onclick="app.favoriteCurrent()" data-i18n="gen.btn.fav">★ Favoritar</button>
       <button class="btn ghost small" onclick="window.print()" data-i18n="gen.btn.print">🖨 Imprimir</button>
@@ -552,12 +547,12 @@ footer strong{color:var(--beige)}
     <p data-i18n="about.p2">Todos os recursos foram construídos em um único arquivo HTML, sem frameworks nem dependências externas, com foco em portabilidade e facilidade de publicação no GitHub Pages.</p>
     <h3 data-i18n="about.features">Recursos</h3>
     <ul>
-      <li data-i18n="about.f1">Mais de 50 instrumentos ISA-5.1 e 60 equipamentos industriais</li>
-      <li data-i18n="about.f2">Gerador individual e sequencial de TAGs</li>
-      <li data-i18n="about.f3">Exportação TXT, CSV, cópia e impressão</li>
-      <li data-i18n="about.f4">Histórico e favoritos persistentes (localStorage)</li>
-      <li data-i18n="about.f5">Interface bilíngue Português/Inglês</li>
-      <li data-i18n="about.f6">Design industrial responsivo</li>
+      <li data-i18n="about.f1">Biblioteca com mais de 50 instrumentos ISA-5.1 e 60 equipamentos industriais.</li>
+      <li data-i18n="about.f2">Geração de TAGs individuais e em sequência.</li>
+      <li data-i18n="about.f3">Exportação nos formatos TXT e CSV, além de opções para copiar e imprimir.</li>
+      <li data-i18n="about.f4">Histórico e favoritos salvos automaticamente no navegador utilizando localStorage.</li>
+      <li data-i18n="about.f5">Interface disponível em Português e Inglês.</li>
+      <li data-i18n="about.f6">Layout responsivo com identidade visual inspirada em sistemas industriais.</li>
     </ul>
   </div>
 </section>
@@ -595,18 +590,18 @@ const I18N = {
     "brand.sub":"Engenharia • ISA-5.1",
     "nav.home":"Início","nav.generator":"Gerador","nav.batch":"Sequencial",
     "nav.library":"Biblioteca","nav.history":"Histórico","nav.about":"Sobre",
-    "home.title1":"Gere TAGs Industriais","home.title2":"com padrão profissional",
-    "home.lead":"Gere identificações de instrumentos e equipamentos industriais seguindo padrões reconhecidos como ISA-5.1.",
-    "home.cta.start":"Começar Agora","home.cta.lib":"Ver Biblioteca","home.cta.random":"🎲 Projeto Aleatório",
+    "home.title1":"Gere TAGs","home.title2":"Industriais",
+    "home.lead":"Gere identificações de instrumentos e equipamentos industriais.",
+    "home.cta.start":"Começar Agora","home.cta.lib":"Ver Biblioteca","home.cta.random":"🔀 Projeto Aleatório",
     "stats.today":"Gerados hoje","stats.fav":"Favoritos","stats.hist":"Histórico","stats.cat":"Categoria + usada",
-    "disclaimer.title":"⚠ Aviso importante:",
+    "disclaimer.title":"🔶 Aviso importante:",
     "disclaimer.text":"Este software foi desenvolvido exclusivamente para fins educacionais e para compor o portfólio de Engenharia de Controle e Automação. Os TAGs gerados representam exemplos e não devem ser utilizados como documentação oficial de engenharia sem validação por profissionais habilitados.",
-    "gen.title":"Gerador de TAG","gen.sub":"Configure os parâmetros e gere um TAG profissional.",
+    "gen.title":"Gerador de TAG","gen.sub":"Configure os parâmetros e gere um TAG.",
     "gen.mode.isa":"Instrumentação (ISA-5.1)","gen.mode.eqp":"Equipamentos Industriais",
     "gen.search.ph":"Buscar por nome, abreviação... (ex: pressure, motor, pressão)",
     "gen.equip":"Equipamento","gen.area":"Área","gen.sector":"Setor","gen.num":"Número Sequencial",
     "gen.prefix":"Prefixo (opcional)","gen.suffix":"Sufixo (opcional)","gen.sep":"Separador","gen.pad":"Padding do número",
-    "gen.btn.generate":"⚙ Gerar TAG","gen.btn.copy":"📋 Copiar","gen.btn.fav":"★ Favoritar","gen.btn.print":"🖨 Imprimir",
+    "gen.btn.generate":"🏷 Gerar TAG","gen.btn.copy":"📋 Copiar","gen.btn.fav":"★ Favoritar","gen.btn.print":"🖨 Imprimir",
     "gen.output.hint":"Configure e clique em Gerar TAG",
     "info.title":"Informações Técnicas",
     "batch.title":"Gerador Sequencial","batch.sub":"Gere múltiplos TAGs sequenciais e exporte para TXT ou CSV.",
@@ -621,12 +616,12 @@ const I18N = {
     "about.p1":"Aplicação desenvolvida por <strong>Rodrigo Cominato</strong>, estudante de Engenharia de Controle e Automação. Este projeto integra um portfólio educacional e tem como objetivo demonstrar habilidades em desenvolvimento front-end, design de interfaces industriais e aplicação de padrões de engenharia como a norma <strong>ISA-5.1</strong>.",
     "about.p2":"Todos os recursos foram construídos em um único arquivo HTML, sem frameworks nem dependências externas, com foco em portabilidade e facilidade de publicação no GitHub Pages.",
     "about.features":"Recursos",
-    "about.f1":"Mais de 50 instrumentos ISA-5.1 e 60 equipamentos industriais",
-    "about.f2":"Gerador individual e sequencial de TAGs",
-    "about.f3":"Exportação TXT, CSV, cópia e impressão",
-    "about.f4":"Histórico e favoritos persistentes (localStorage)",
-    "about.f5":"Interface bilíngue Português/Inglês",
-    "about.f6":"Design industrial responsivo",
+    "about.f1":"Biblioteca com mais de 50 instrumentos ISA-5.1 e 60 equipamentos industriais.",
+    "about.f2":"Geração de TAGs individuais e em sequência.",
+    "about.f3":"Exportação nos formatos TXT e CSV, além de opções para copiar e imprimir.",
+    "about.f4":"Histórico e favoritos salvos automaticamente no navegador utilizando localStorage.",
+    "about.f5":"Interface disponível em Português e Inglês.",
+    "about.f6":"Layout responsivo com identidade visual inspirada em sistemas industriais.",
     "footer.role":"Engenharia de Controle e Automação","footer.edu":"Projeto Educacional • Portfólio de Engenharia",
     "toast.copied":"Copiado!","toast.gen":"TAG gerado com sucesso","toast.fav":"Adicionado aos favoritos","toast.unfav":"Removido dos favoritos",
     "toast.exp":"Exportado","toast.random":"Projeto aleatório gerado",
@@ -639,18 +634,18 @@ const I18N = {
     "brand.sub":"Engineering • ISA-5.1",
     "nav.home":"Home","nav.generator":"Generator","nav.batch":"Sequential",
     "nav.library":"Library","nav.history":"History","nav.about":"About",
-    "home.title1":"Generate Industrial TAGs","home.title2":"with professional standards",
-    "home.lead":"Generate identification tags for industrial instruments and equipment following recognized standards such as ISA-5.1.",
-    "home.cta.start":"Start Now","home.cta.lib":"View Library","home.cta.random":"🎲 Random Project",
+    "home.title1":"Generate Industrial","home.title2":"TAGs",
+    "home.lead":"Generate identification tags for industrial instruments and equipment.",
+    "home.cta.start":"Start Now","home.cta.lib":"View Library","home.cta.random":"🔀 Random Project",
     "stats.today":"Generated today","stats.fav":"Favorites","stats.hist":"History","stats.cat":"Most used category",
-    "disclaimer.title":"⚠ Important notice:",
+    "disclaimer.title":"🔶 Important notice:",
     "disclaimer.text":"This software was developed exclusively for educational purposes and to be part of a Control & Automation Engineering portfolio. The generated TAGs are examples and should not be used as official engineering documentation without validation by qualified professionals.",
-    "gen.title":"TAG Generator","gen.sub":"Configure the parameters and generate a professional TAG.",
+    "gen.title":"TAG Generator","gen.sub":"Configure the parameters and generate a TAG.",
     "gen.mode.isa":"Instrumentation (ISA-5.1)","gen.mode.eqp":"Industrial Equipment",
     "gen.search.ph":"Search by name, abbreviation... (e.g. pressure, motor)",
     "gen.equip":"Equipment","gen.area":"Area","gen.sector":"Sector","gen.num":"Sequential Number",
     "gen.prefix":"Prefix (optional)","gen.suffix":"Suffix (optional)","gen.sep":"Separator","gen.pad":"Number padding",
-    "gen.btn.generate":"⚙ Generate TAG","gen.btn.copy":"📋 Copy","gen.btn.fav":"★ Favorite","gen.btn.print":"🖨 Print",
+    "gen.btn.generate":"🏷 Generate TAG","gen.btn.copy":"📋 Copy","gen.btn.fav":"★ Favorite","gen.btn.print":"🖨 Print",
     "gen.output.hint":"Configure and click Generate TAG",
     "info.title":"Technical Information",
     "batch.title":"Sequential Generator","batch.sub":"Generate multiple sequential TAGs and export to TXT or CSV.",
@@ -665,12 +660,12 @@ const I18N = {
     "about.p1":"Application developed by <strong>Rodrigo Cominato</strong>, a Control & Automation Engineering student. This project is part of an educational portfolio and aims to demonstrate skills in front-end development, industrial interface design and application of engineering standards such as <strong>ISA-5.1</strong>.",
     "about.p2":"All features were built in a single HTML file, with no frameworks or external dependencies, focusing on portability and easy publishing to GitHub Pages.",
     "about.features":"Features",
-    "about.f1":"More than 50 ISA-5.1 instruments and 60 industrial equipments",
-    "about.f2":"Single and sequential TAG generation",
-    "about.f3":"TXT, CSV export, copy and print",
-    "about.f4":"Persistent history and favorites (localStorage)",
-    "about.f5":"Bilingual Portuguese/English interface",
-    "about.f6":"Responsive industrial design",
+    "about.f1":"Library with more than 50 ISA-5.1 instruments and 60 industrial equipment types.",
+    "about.f2":"Individual and sequential TAG generation.",
+    "about.f3":"Export to TXT and CSV formats, plus copy and print options.",
+    "about.f4":"History and favorites automatically saved in the browser using localStorage.",
+    "about.f5":"Interface available in Portuguese and English.",
+    "about.f6":"Responsive layout with visual identity inspired by industrial systems.",
     "footer.role":"Control & Automation Engineering","footer.edu":"Educational Project • Engineering Portfolio",
     "toast.copied":"Copied!","toast.gen":"TAG generated successfully","toast.fav":"Added to favorites","toast.unfav":"Removed from favorites",
     "toast.exp":"Exported","toast.random":"Random project generated",
